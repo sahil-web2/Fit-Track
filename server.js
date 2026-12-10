@@ -6,6 +6,18 @@ const PORT = 8000
 const app = express()
 
 app.use(express.json())
+
+// app.use(session({
+//   secret: process.env.session_secret_key,
+//   resave: false, 
+//   saveUninitialized: false,
+//   cookie: {
+//     httpOnly: true,
+//     secure: false,
+//     sameSite: 'lax'
+//   }
+// }))
+
 app.use(express.static('public'))
 
 app.use('/api/auth',authRouter)

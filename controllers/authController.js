@@ -37,6 +37,7 @@ export async function registerAuth(req,res) {
         }
         const hashed = await bcrypt.hash(password,10)
         const result =  await db.run(`INSERT INTO users(name , email , username , password) VALUES(? , ? , ? , ?)`,[fullName , email , username , hashed])
+        req.session.userId = lastId
         return res.status(201).json({message:"User Registered Sucesfully"})
     }
     catch(err){
@@ -65,7 +66,7 @@ export async function loginAuth(req,res) {
         if(!isValid){
             return res.status(401).json({error : "Invalid Credentials!"})
         }
-
+        req.session.userId = user.id
         return res.json({message : "Logged in"})
     }
     catch(err){
