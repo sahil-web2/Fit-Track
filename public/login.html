@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
+    <title>Fit Track</title>
+</head>
+<body>
+    <div>
+        <p id="greeting" class="top-banner-greeting"></p>
+        <button class="menu-toggle" aria-label="Toggle Menu"><img src = "images/menu.svg" alt="Menu Icon"></button>
+        <nav class="header-menu" aria-label="Main menu">
+            <a href="index.html">Home</a>
+            <a href="#">Features</a>
+            <a href="#">About</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </div>
+    <header>
+        <a href="/"><img src="images/header-logo.png" /></a>
+        <div class="header-text">
+            <h1>Fit Track</h1>
+            <p>Track Progress! Build Strength!</p>
+        </div>
+    </header>
+    <main>
+        <form id="login-form">
+            <h2>Welcome Back!</h2>
+            <label for="username">Username</label>
+            <input 
+                type="text"
+                pattern="^[a-zA-Z0-9-\_]{1,20}$"
+                title="Username must be 1–20 characters and can only include letters, numbers, underscores (_), or hyphens (-)."
+                id="username"
+                name="username"
+                required
+            />
+            <label for="password">Password</label>
+            <input
+                type="password"
+                name="password"
+                id="password"
+                minlength="8"
+                required
+            />
+            <button type="submit">Log In</button>
+            <p>No account? <a href="signup.html" class="sign-link">Sign up here</a>.</p>
+            <p id="error-message" class="error"></p>
+        </form>
+    </main>
+    <footer>
+        <p>Fitrack</p>
+        <ul>
+            <li>About</li>
+            <li>Contact</li>
+            <li>Privacy Policy</li>
+        </ul>
+        <p>©2026 Fit Track - Powered by <a href="#">@sahil.web3</a></p>
+    </footer>
+
+</body>
+</html>

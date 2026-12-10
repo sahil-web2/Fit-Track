@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
+    <title>Fit Track</title>
+</head>
+<body>
+    <div>
+        <p id="greeting" class="top-banner-greeting"></p>
+        <button class="menu-toggle" aria-label="Toggle Menu"><img src = "images/menu.svg" alt="Menu Icon"></button>
+        <nav class="header-menu" aria-label="Main menu">
+            <a href="index.html">Home</a>
+            <a href="#">Features</a>
+            <a href="#">About</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </div>
+    <header>
+        <a href="/"><img src="images/header-logo.png" /></a>
+        <div class="header-text">
+            <h1>Fit Track</h1>
+            <!-- <p>Track Progress! Build Strength!</p> -->
+        </div>
+    </header>
+    <main>
+        <form id="sign-up">
+            <h2>Sign Up</h2>
+            <label for="full-name"> Full Name</label>
+            <input
+                type="text"
+                required
+                id="full-name"
+                name="fullName"
+            />
+            <label for="email">Email</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                required
+                autocomplete="off"
+            />
+            <label for="username">Username</label>
+            <input 
+                type="text"
+                pattern="^[a-zA-Z0-9\_]{1,20}$"
+                title="Username must be 1–20 characters and can only include letters, numbers, underscores (_), or hyphens (-)."
+                required
+                name="username"
+                id="username"
+            />
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                id="password"
+                autocomplete="new-password"
+                required
+                minlength="8"
+            />
+            <button type="submit" id="submit-btn">Log In</button>
+            <p>Already have an account? <a href="login.html" class="sign-link">Login Here</a>.</p>
+            <p id="error-message" class="error"></p>
+        </form>
+    </main>
+    <footer>
+        <p>Fitrack</p>
+        <ul>
+            <li>About</li>
+            <li>Contact</li>
+            <li>Privacy Policy</li>
+        </ul>
+        <p>©2026 Fit Track - Powered by <a href="#">@sahil.web3</a></p>
+    </footer>
+    <script src="js/registerUser.js"></script>
+</body>
+</html>
