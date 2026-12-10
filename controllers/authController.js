@@ -46,5 +46,30 @@ export async function registerAuth(req,res) {
 }
 
 export async function loginAuth(req,res) {
-    
+    let { username , password } = req.body
+
+    if(!username || !password){
+        return res.status(400).json({error : "All Fields Required!"})
+    }
+
+    username = username.trim()
+
+    try{
+        const db = await dbFunction()
+        const user = await db.get(`SELECT * FROM users WHERE username = ?`,[username])
+        if(!user){
+            return res.status(401).json({error : "Invalid Credentials!"})
+        }
+
+        const isValid =  await bcrypt.compare(password,user.password)
+        if(!isValid){
+            return res.status(401).json({error : "Invalid Credentials!"})
+        }
+
+        return res.json({message : "Logged in"})
+    }
+    catch(err){
+        console.error('Login error',err.message)
+        res.status(500).json({error : "Login Error. Please try again"})
+    }
 }
