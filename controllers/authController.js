@@ -37,7 +37,6 @@ export async function registerAuth(req,res) {
         }
         const hashed = await bcrypt.hash(password,10)
         const result =  await db.run(`INSERT INTO users(name , email , username , password) VALUES(? , ? , ? , ?)`,[fullName , email , username , hashed])
-        req.session.userId = lastId
         return res.status(201).json({message:"User Registered Sucesfully"})
     }
     catch(err){
@@ -73,4 +72,10 @@ export async function loginAuth(req,res) {
         console.error('Login error',err.message)
         res.status(500).json({error : "Login Error. Please try again"})
     }
+}
+
+export async function logout(req,res) {
+    req.session.destroy( ()=>{
+        return res.json({message : "Logged out"})
+    })
 }

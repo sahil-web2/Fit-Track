@@ -34,4 +34,12 @@ header  a img{
     display: flex;
     justify-content: flex-end;
 }
-    
+
+.header-menu{
+    display: flex;
+    gap: 1rem;
+}
+
+/* #logout-btn {
+  display: inline-block !important;
+} */

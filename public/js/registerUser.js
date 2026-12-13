@@ -24,7 +24,7 @@
 
    const data = await res.json()
    if(res.ok){
-      window.location.href = '/'
+      window.location.href = 'login.html'
    } else{
       errorMessage.textContent = data.error || 'Registration failed. Please try again.'
       }

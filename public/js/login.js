@@ -23,7 +23,7 @@ loginForm.addEventListener('submit' , async (e) => {
         const data =  await res.json()
 
         if(res.ok){
-            window.location.href = '/'
+            window.location.href = 'dashboard.html'
         }else{
             errorMessage.textContent = data.error || "Login failed. Please try again"
         }
